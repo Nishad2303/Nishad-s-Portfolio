@@ -108,6 +108,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #d95353; outline-offs
 .story-aero, .story-isro, .story-avascent { top: auto; right: clamp(24px, 6vw, 88px); bottom: clamp(74px, 10vh, 112px); left: auto; width: min(44vw, 660px); translate: 0 0; text-align: left; }
 .story-card h2 { margin-bottom: 8px; font-size: clamp(42px, 5vw, 68px); }
 .story-card .story-role { margin: 0 0 15px; color: var(--white-90); font-size: clamp(21px, 2.2vw, 29px); line-height: 1.2; font-weight: 600; }
+.story-card .story-role strong, .journey-role-highlight { color: #f0c34d; font-weight: 750; }
 @media (max-width: 700px) {
   .story-aero, .story-isro, .story-avascent { right: 16px; bottom: 66px; left: 16px; width: auto; }
   .story-card h2 { font-size: clamp(38px, 10vw, 54px); }

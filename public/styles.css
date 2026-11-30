@@ -376,10 +376,10 @@ h1 span { background: linear-gradient(90deg, #fff, #9b9b9b); background-clip: te
 .about-page-main { position: relative; z-index: 1; width: min(100%, 1480px); margin: 0 auto; padding: 16px 42px 0; }
 .about-profile-grid { display: grid; grid-template-columns: minmax(360px, .92fr) minmax(0, 1.08fr); align-items: start; gap: clamp(48px, 6.2vw, 96px); padding: 0 0 10px; }
 .about-visual-column { position: sticky; top: 24px; padding-top: 116px; }
-.about-carousel-image-wrap { position: relative; width: 100%; aspect-ratio: 1.45 / 1; overflow: hidden; border: 1px solid rgb(255 255 255 / 14%); border-radius: 3px; background: radial-gradient(ellipse at 50% 43%, #20272b 0%, #080c10 74%); box-shadow: 0 24px 90px rgb(0 0 0 / 40%); }
+.about-carousel-image-wrap { position: relative; width: 100%; aspect-ratio: 1.45 / 1; overflow: hidden; border: 1px solid rgb(255 255 255 / 14%); border-radius: 3px; background: #10171c; box-shadow: 0 24px 90px rgb(0 0 0 / 40%); }
 .about-carousel-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 650ms ease; }
 .about-carousel-image.is-visible { opacity: 1; }
-.about-carousel-image.is-photo { object-fit: cover; object-position: center 48%; }
+.about-carousel-image.is-photo { object-fit: contain; object-position: center; }
 .about-carousel-frame { position: absolute; inset: 14px; border: 1px solid rgb(255 255 255 / 12%); pointer-events: none; }
 .about-carousel-count { position: absolute; top: 25px; left: 26px; padding: 8px 10px; border: 1px solid rgb(255 255 255 / 16%); background: rgb(0 0 0 / 58%); color: #f2c34e; font: 500 11px/1.2 'Geist Mono', monospace; letter-spacing: .1em; }
 .about-carousel-count i { color: rgb(255 255 255 / 45%); font-style: normal; }
@@ -392,9 +392,13 @@ h1 span { background: linear-gradient(90deg, #fff, #9b9b9b); background-clip: te
 .about-carousel-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 35%); cursor: pointer; transition: background 200ms ease, transform 200ms ease; }
 .about-carousel-dots button.is-active { background: #f3c247; transform: scale(1.2); }
 .about-resume-button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: space-between; padding: 0 20px; border: 0; border-radius: 2px; background: #f4f2ed; color: #111417; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .1em; }
-.about-resume-button:disabled { opacity: .82; cursor: not-allowed; }
+.about-resume-button:hover { background: #fff; }
 .about-resume-button span:last-child { font-size: 18px; }
 .resume-link-note { margin: 6px 0 0; color: #849097; font-size: 10px; line-height: 14px; text-align: center; }
+.about-linkedin-button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 12px; margin-top: 10px; padding: 0 15px; border: 1px solid rgb(226 181 49 / 35%); border-radius: 2px; background: rgb(19 26 32 / 88%); color: #e4c75f; font-size: 11px; font-weight: 700; letter-spacing: .08em; transition: background 200ms ease, border-color 200ms ease; }
+.about-linkedin-button:hover { border-color: #e2b531; background: rgb(226 181 49 / 10%); }
+.about-linkedin-button > span:last-child { margin-left: auto; font-size: 17px; }
+.linkedin-mark { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 3px; background: #e2b531; color: #101519; font: 700 14px/1 Manrope, sans-serif; letter-spacing: -.05em; }
 .about-biography { padding-top: 16px; }
 .about-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; color: #9aa3a8; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: .09em; text-transform: uppercase; }
 .about-eyebrow span { color: #e9bb40; }
@@ -491,6 +495,8 @@ h1 span { background: linear-gradient(90deg, #fff, #9b9b9b); background-clip: te
 .achievement-gallery .certification-heading { margin-bottom: 10px; }
 .achievement-card-preview { aspect-ratio: 1.72 / 1; }
 .achievement-gallery .cert-carousel-arrow { top: calc(20px + clamp(81px, 10.47vw, 125px)); }
+.achievement-gallery .cert-carousel-arrow[data-achievement-previous] { left: max(12px, calc((100vw - 1150px) / 2)); }
+.achievement-gallery .cert-carousel-arrow[data-achievement-next] { right: max(12px, calc((100vw - 1150px) / 2)); }
 .achievement-card-details { gap: 10px; }
 .achievement-award { width: fit-content; padding: 5px 8px; border: 1px solid rgb(226 181 49 / 38%); border-radius: 3px; background: rgb(226 181 49 / 9%); color: #e8c65f; font: 600 9px/13px 'Geist Mono', monospace; letter-spacing: .07em; }
 .achievement-card-summary { display: -webkit-box; min-height: 40px; overflow: hidden; color: #aeb8bd; font-size: 13px; line-height: 1.5; text-wrap: pretty; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -521,11 +527,14 @@ h1 span { background: linear-gradient(90deg, #fff, #9b9b9b); background-clip: te
 .recognition-photo-link { display: block; height: 205px; margin: 0 0 10px; overflow: hidden; border: 1px solid rgb(255 255 255 / 14%); background: #f3f3ef; }
 .recognition-photo-link img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .recognition-photo-caption { margin: 13px 0 0; color: #b3bdc1; font-size: 13px; line-height: 1.5; }
+.recognition-photo-copy { margin: 8px 0 0; color: #89969c; font-size: 12px; line-height: 1.55; }
 .research-image-viewer-stage { display: flex; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px clamp(18px, 5vw, 60px); overflow: auto; }
 .research-image-viewer-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 170px); object-fit: contain; }
 .research-image-viewer-stage p { width: min(100%, 900px); margin: 0; color: #c1c9cd; font-size: 14px; line-height: 1.55; text-align: center; }
 @media (max-width: 700px) {
   .achievement-gallery .cert-carousel-arrow { top: calc(18px + clamp(72px, 22.7vw, 111px)); }
+  .achievement-gallery .cert-carousel-arrow[data-achievement-previous] { left: 8px; }
+  .achievement-gallery .cert-carousel-arrow[data-achievement-next] { right: 8px; }
   .achievement-viewer-main { gap: 14px; padding: 16px 48px; }
   .achievement-viewer-image { max-height: 46svh; }
   .achievement-viewer-copy { font-size: 13px; text-align: left; }
@@ -663,6 +672,7 @@ h1 span { background: linear-gradient(90deg, #fff, #9b9b9b); background-clip: te
 .journey-story-aero, .journey-story-isro, .journey-story-avascent { top: auto; right: clamp(24px, 6vw, 88px); bottom: clamp(74px, 10vh, 112px); left: auto; width: min(44vw, 660px); text-align: left; transform: translateY(12px); }
 .journey-story h2 { margin-bottom: 8px; font-size: clamp(42px, 5vw, 68px); }
 .journey-story .journey-story-role { margin: 0 0 15px; color: #f1f2f2; font-size: clamp(21px, 2.2vw, 29px); line-height: 1.2; font-weight: 600; }
+.journey-story .journey-story-role strong, .journey-role-highlight { color: #f0c34d; font-weight: 750; }
 .journey-contact-button { opacity: 0; transition: opacity 300ms ease; }
 @media (max-width: 700px) {
   .journey-story-aero, .journey-story-isro, .journey-story-avascent { top: auto; right: 16px; bottom: 66px; left: 16px; width: auto; transform: translateY(12px); }

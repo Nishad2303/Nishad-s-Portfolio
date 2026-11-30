@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
 const FRAME_COUNT = 160;
 const INITIAL_BUFFER = 20;
@@ -228,7 +228,7 @@ export default function JourneyScrollCanvas() {
     };
   }, [ready, reducedMotion, easedProgress]);
 
-  const reducedChapter = (ref: RefObject<HTMLElement | null>, visible: boolean, label: string, title: string, copy: string, className = '') => (
+  const reducedChapter = (ref: RefObject<HTMLElement | null>, visible: boolean, label: string, title: string, copy: ReactNode, className = '') => (
     <motion.article
       ref={ref}
       className={`reduced-chapter ${className}`}
@@ -262,7 +262,7 @@ export default function JourneyScrollCanvas() {
           <div className="journey-final-canvas"><canvas ref={canvasRef} aria-label="Final assembled regional jet frame" /></div>
           <div className="reduced-chapter-list">
             {reducedChapter(introRef, introInView, 'THE BEGINNING', 'This is how I got here.', 'A path through machines, teams, and increasingly complex aerospace systems.', 'reduced-intro')}
-            {reducedChapter(aeroReducedRef, aeroInView, 'CHAPTER 01 · MAR 2024 TO JAN 2025', 'AeroKLE · Hubli', 'Mechanical subsystem team lead. Joined as an intern, then led the mechanical subsystem team working on micro drones under 2kg and fixed-wing aircraft up to a 2.5m wingspan, representing the university nationally with multiple All India ranks.')}
+            {reducedChapter(aeroReducedRef, aeroInView, 'CHAPTER 01 · MAR 2024 TO JAN 2025', 'aeroKLE · Hubli', <>Joined as an intern and grew into the <strong className="journey-role-highlight">Team Lead</strong> role, guiding the mechanical subsystem team on micro drones under 2kg and fixed-wing aircraft up to a 2.5m wingspan. Our team represented the university nationally and earned multiple All India ranks.</>)}
             {reducedChapter(isroReducedRef, isroInView, 'CHAPTER 02 · FEB 2025 TO MAY 2025', 'ISRO', 'Project Intern · Satellite systems. Contributed to real-scale satellite design, manufacturing, assembly and testing, including prestigious programs such as Gaganyaan and NISAR.')}
             {reducedChapter(avascentReducedRef, avascentInView, 'CHAPTER 03 · MAR 2026 TO PRESENT', 'Avascent Aero', 'Structural Repair Engineer (Design). Supporting Bombardier CRJ aircraft through structural analysis and engineering judgment to ensure integrity, performance and compliance.')}
             <a className="chapter-contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
@@ -283,9 +283,9 @@ export default function JourneyScrollCanvas() {
 
               <motion.article className="story-card story-aero" style={{ opacity: aeroOpacity, y: aeroY }}>
                 <p className="chapter-label">CHAPTER 01 · MAR 2024 TO JAN 2025</p>
-                <h2>AeroKLE · Hubli</h2>
-                <p className="story-role">Mechanical subsystem team lead</p>
-                <p>Joined as an intern, went on to lead the mechanical subsystem team. Worked on micro drones under 2kg and fixed-wing aircraft up to a 2.5m wingspan, representing the university nationally with multiple All India ranks as team lead.</p>
+                <h2>aeroKLE · Hubli</h2>
+                <p className="story-role"><strong>Team Lead</strong></p>
+                <p>Joined as an intern and grew into the <strong className="journey-role-highlight">Team Lead</strong> role, guiding the mechanical subsystem team on micro drones under 2kg and fixed-wing aircraft up to a 2.5m wingspan. Our team represented the university nationally and earned multiple All India ranks.</p>
               </motion.article>
 
               <motion.article className="story-card story-isro" style={{ opacity: isroOpacity, y: isroY }}>

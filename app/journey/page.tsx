@@ -43,7 +43,7 @@ export default function JourneyPage() {
       <section className="journey-contact" id="contact" aria-labelledby="contact-title">
         <p className="chapter-label">THE NEXT CHAPTER</p>
         <h2 id="contact-title">Let’s build what comes next.</h2>
-        <p className="contact-placeholder">Add your preferred email or professional profile here.</p>
+        <a className="contact-placeholder" href="mailto:nishadhooli3@gmail.com">nishadhooli3@gmail.com</a>
         <Link className="contact-back-link" href="/about.html">Back to the portfolio <span aria-hidden="true">↗</span></Link>
       </section>
     </main>
